@@ -2,7 +2,9 @@ Welcome to the Kubernetes wiki!
 
 This document provides the architecture of Kubernetes. 
 
-**Master **
+In a Kubernetes cluster, there is one master node and several worker nodes. The master node hosts the Kubernetes control plane and manages the cluster, including scheduling and scaling applications and maintaining the state of the cluster. The API server is a main component on the master node that Kubernetes CLI talks to when creating Kubernetes resources or managing the cluster. The worker nodes are responsible for running the containers and executing Docker containers.
+
+**Master Node **
 
 API Server: Heart of Kubernetes. Basically, Exposes the Kubernetes API and takes all the request from external world.  All the request has to pass through API Server. It generally validates requests received and then forwards them to other processes. API Server to inform what needs to be done like creating pods or deleting pods etc.
 
@@ -15,7 +17,7 @@ Controllers : In Kubernetes, a controller is a control loop that watches the sha
 Cloud Controller Manager : The cloud-controller-manager is a Kubernetes control plane component that embeds cloud-specific control logic. The cloud controller manager lets you link your cluster into your cloud provider's API, and separates out the components that interact with that cloud platform from components that only interact with your cluster. The cloud-controller-manager is structured using a plugin mechanism that allows different cloud providers to integrate their platforms with Kubernetes.
 
 
-**Worker **
+**Worker Node **
 
 Container Runtime: A container runtime is needed to run the application containers running on pods inside a pod. For Example, Docker.
 
